@@ -260,3 +260,15 @@ export function mean(array: number[]) {
 export function numberOfArguments() {
   return arguments.length;
 }
+
+// 16. Sleep: async non-blocking version
+export async function sleep(duration: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, duration));
+}
+// synchoronus version : block the main thread
+export function sleepII(duration: number) {
+  const now = new Date().getTime();
+  while (new Date().getTime() < now + duration) {
+    // Do nothing.
+  }
+}
