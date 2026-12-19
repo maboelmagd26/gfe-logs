@@ -101,3 +101,10 @@ try{
 ```
 
 - The `else {throw err; }` An error you can't handle keeps travelling up the call stack untill something can, which is how errors propagate in js.
+
+4. What are the different ways to make an API call in JavaScript?
+
+- Today it's `fetch` with `async/await`.
+- Before, it was `XMLHttpRequest` still works and you will see it in legacy code.
+- Libraries such as `axios` wrap requests with extras like `interceptors`, and data libraries such as `Tanstack Query` add `caching` and `retries` on top.
+- Mid-level answers checks for `res.ok`, handle `loading` and `error` in the UI, you cancel a request the user no longer need with `AbortController` ex: when the users type a new search.
