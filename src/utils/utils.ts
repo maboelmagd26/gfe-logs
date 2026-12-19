@@ -132,3 +132,43 @@ export function isPlainObject(
 
   return proto === Object.prototype || proto === null;
 }
+
+// 7. List Format
+
+const SEPARATOR = ", ";
+const OTHERS_LABEL = "other";
+const OTHER_SEAPARTOR = " and ";
+export function listFormat(
+  itemsList: string[],
+  options?: { sorted?: boolean; length?: number; unique?: boolean },
+) {
+  // remove falsy (string) items
+  let items = itemsList.filter(Boolean);
+  // handle empty or single value arr
+  const optionsLenKey = options?.length;
+  if (items.length == 0 || !items) {
+    return "";
+  } else if (items.length == 1) {
+    return items[0];
+  }
+  // Options : sorted, uniue, length
+  if (options?.sorted) {
+    // sort mutate the original array (no need to reassign)
+    items.sort();
+  }
+  if (options?.unique) {
+    items = Array.from(new Set(items));
+  }
+  // ignore 0, negative, exceeding items array length
+  if (optionsLenKey && optionsLenKey > 0 && optionsLenKey < items.length) {
+    const first = items.slice(0, optionsLenKey).join(SEPARATOR);
+    const otherCount = items.length - optionsLenKey;
+    const second = `${otherCount} ${OTHERS_LABEL + (otherCount > 1 ? "s" : "")}`;
+    return [first, second].join(OTHER_SEAPARTOR);
+  } else {
+    // length not specified
+    const first = items.slice(0, items.length - 1).join(SEPARATOR);
+    const second = items[items.length - 1];
+    return [first, second].join(OTHER_SEAPARTOR);
+  }
+}
