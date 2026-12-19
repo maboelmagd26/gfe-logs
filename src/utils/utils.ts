@@ -272,3 +272,14 @@ export function sleepII(duration: number) {
     // Do nothing.
   }
 }
+// 17. chunck
+export function chunk<T>(array: T[], size = 1) {
+  if (!Array.isArray(array) || size < 1) {
+    return [];
+  }
+  const chunkedArr = [];
+  for (let i = 0; i < array.length; i += size) {
+    chunkedArr.push(array.slice(i, i + size));
+  }
+  return chunkedArr;
+}
