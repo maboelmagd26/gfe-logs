@@ -1,6 +1,5 @@
 // 1. debounce
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 // Debounce: controls how often a function can execute over time
 // func gets debounced: runs only after wait has elapsed since the last call
 type AnyFunction = (this: any, ...args: any[]) => any;
@@ -32,3 +31,27 @@ export default function flatten<T>(value: Array<ArrayValue<T>>): Array<T> {
   });
   return flattenedArr;
 }
+
+// 3. Filter Polyfill
+declare global {
+  interface Array<T> {
+    myFilter(
+      callbackFn: (value: T, index: number, array: Array<T>) => boolean,
+      thisArg?: any,
+    ): Array<T>;
+  }
+}
+Array.prototype.myFilter = function (callbackFn, thisArg) {
+  const filtered = [];
+  const arr = this;
+  const arrLen = this.length;
+  for (let i = 0; i < arrLen; i++) {
+    const element = this[i];
+    const index = i;
+    // check for holes like nattive filter
+    const shouldKeep =
+      i in arr && callbackFn.call(thisArg, element, index, arr);
+    if (shouldKeep) filtered.push(element);
+  }
+  return filtered;
+};
