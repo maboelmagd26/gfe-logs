@@ -225,3 +225,11 @@ export function isSymbol(value: unknown): value is symbol {
 export function isUndefined(value: unknown): value is undefined {
   return value === undefined;
 }
+
+// 11. clamp
+export function clamp(value: number, lower: number, upper: number) {
+  lower = Math.min(upper, lower);
+  upper = Math.max(upper, lower);
+  value = value < upper ? Math.max(lower, value) : upper;
+  return value;
+}
