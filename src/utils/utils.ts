@@ -255,3 +255,8 @@ export function mean(array: number[]) {
   }
   return sum / array.length;
 }
+
+// 15. Function Arguments
+export function numberOfArguments() {
+  return arguments.length;
+}
