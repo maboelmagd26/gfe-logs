@@ -39,3 +39,31 @@ async function save() {
 - Omitting `await` won't wait for the promise, so the rejection never reaches the `try` block.
 - Nothing catches it and you get unhandled rejection.
 - A `try...catch` only catches a promise's error if you await the promise inside it
+
+2. Explain the concept of lazy loading and how it can improve performance
+
+Lazy loading means loading somethings only when it is needed so the first screen arrives sooner and users don't download what they may never see.
+
+use cases:
+
+- images below the fold:
+
+```html
+<img alt="our team" src="team.jpg" width="800" height="600" loading="lazy" />
+```
+
+- Code the user may never run with a dynamic `import()`:
+
+```js
+editButton.addEventListener("click", () => {
+  const { openEditor } = await import("./editor.js");
+  openEditor();
+});
+```
+
+- Also, anything else that should wait untill it scrolls into view with `IntersectionObserver`, which tells you when an element enters the screen. Infinite scroll also uses it.
+
+### notes
+
+- Give lazy load images a width and a height so the page doesn't jump when they load
+- don't lazy load the images at the top of the page, because that delays what users see first.
