@@ -108,3 +108,27 @@ export default function deepClone<T>(value: T): T {
     Object.entries(value).map(([Key, val]) => [Key, deepClone(val)]),
   ) as T;
 }
+
+// 6. Type Utilities II
+export function isArray(value: unknown): value is Array<unknown> {
+  return Array.isArray(value);
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
+export function isFunction(value: unknown): value is Function {
+  return typeof value === "function";
+}
+
+export function isObject(value: unknown): value is object {
+  return (typeof value === "object" || isFunction(value)) && value !== null;
+}
+
+export function isPlainObject(
+  value: unknown,
+): value is Record<string, unknown> {
+  if (value === null || typeof value !== "object") return false;
+
+  const proto = Object.getPrototypeOf(value);
+
+  return proto === Object.prototype || proto === null;
+}
