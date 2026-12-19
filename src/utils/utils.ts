@@ -16,7 +16,7 @@ export function debounce<T extends AnyFunction>(func: T, wait: number = 0) {
 
 // 2. flatten
 type ArrayValue<T> = T | Array<ArrayValue<T>>;
-export default function flatten<T>(value: Array<ArrayValue<T>>): Array<T> {
+export function flatten<T>(value: Array<ArrayValue<T>>): Array<T> {
   // make a copy of the array or Array.from
   const recievedArr = [...value];
   const flattenedArr: Array<T> = [];
@@ -55,3 +55,42 @@ Array.prototype.myFilter = function (callbackFn, thisArg) {
   }
   return filtered;
 };
+
+// 4. classNames
+type ClassDictionary = Record<string, any>;
+type ClassArray = ClassValue[];
+type ClassValue =
+  | ClassArray
+  | ClassDictionary
+  | string
+  | number
+  | null
+  | boolean
+  | undefined;
+
+export function classNames(...args: ClassArray): string {
+  const classesArr: string[] = [];
+  // ignore falsy
+  args = args.filter(Boolean);
+  if (args.length === 0) return "";
+
+  args.forEach((arg) => {
+    if (!arg) return;
+    const argType = typeof arg;
+    if (argType === "string" || argType === "number") {
+      classesArr.push(String(arg));
+      return;
+    } else if (argType === "object" && Array.isArray(arg)) {
+      const nested = classNames(...arg);
+      if (nested) classesArr.push(nested);
+    } else if (argType == "object") {
+      const objArg = arg as ClassDictionary;
+      for (const key in objArg) {
+        if (Object.hasOwn(objArg, key) && objArg[key]) {
+          classesArr.push(key);
+        }
+      }
+    }
+  });
+  return classesArr.join(" ");
+}
