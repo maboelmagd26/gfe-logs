@@ -108,3 +108,19 @@ try{
 - Before, it was `XMLHttpRequest` still works and you will see it in legacy code.
 - Libraries such as `axios` wrap requests with extras like `interceptors`, and data libraries such as `Tanstack Query` add `caching` and `retries` on top.
 - Mid-level answers checks for `res.ok`, handle `loading` and `error` in the UI, you cancel a request the user no longer need with `AbortController` ex: when the users type a new search.
+
+5. How do you get the query string values of the current page in JavaScript ?
+
+- Use `URLSearchParams` on `window.location.search`.
+- Every value comes back as a string so "true" and "10" need converting.
+- A key can be repeated, which is what `getAll` is for.
+
+```js
+// URL: /jobs?role=frontend&remote=true&tag=react&tag=ts
+const query = window.location.search;
+const params = new URLSearchParams(query);
+params.get("role"); // "frontend"
+params.get("remote"); // "true" as string
+params.get("salary"); // null
+params.getAll("tag"); // ['react', 'ts']
+```
