@@ -303,3 +303,10 @@ export function findIndex<T>(
 
   return -1;
 }
+
+// 19. Sum
+export function sum(valA: number) {
+  return function (valB: number) {
+    return valB === undefined ? valA : sum(valA + valB);
+  };
+}
