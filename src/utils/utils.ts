@@ -246,3 +246,12 @@ export function makeCounter(initialValue = 0) {
     return initialValue++;
   };
 }
+
+// 14. Mean of array
+export function mean(array: number[]) {
+  let sum = 0;
+  for (const num of array) {
+    sum += num;
+  }
+  return sum / array.length;
+}
