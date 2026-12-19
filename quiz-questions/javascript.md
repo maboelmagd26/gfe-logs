@@ -67,3 +67,37 @@ editButton.addEventListener("click", () => {
 
 - Give lazy load images a width and a height so the page doesn't jump when they load
 - don't lazy load the images at the top of the page, because that delays what users see first.
+
+3. What are the different types of errors in JavaScript?
+   Javascipt has built-in error types. Each one tells you something different went wrong.
+
+- `TypeError`: a value isn't what the code needs. ex: Reading `null.length` throws `cannot read properties of null`
+- `ReferenceError`: a name doen't exist yet, or you read a `let` in its `TDZ`
+- `RangeError`: a number is out of expected range, ex: `new Array(-1)`
+- `SyntaxError`: code or data can't be parsed, ex: `JSON.parse('{bad json}')`
+
+At work you will also write your own, so you can catch one kind of failure:
+ِAuthentication, validation, etc.
+
+```js
+class ValidationError extends Error{
+  constructor(message){
+    super(message){
+      this.name = "Validation Error";
+    }
+  }
+}
+
+try{
+  throw new ValidationError("Email is required")
+} catch(err){
+  if(err instanceof ValidationError){
+    showMessge(err.message);
+  } else {
+    throw err;
+  }
+}
+
+```
+
+- The `else {throw err; }` An error you can't handle keeps travelling up the call stack untill something can, which is how errors propagate in js.
