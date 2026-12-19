@@ -233,3 +233,9 @@ export function clamp(value: number, lower: number, upper: number) {
   value = value < upper ? Math.max(lower, value) : upper;
   return value;
 }
+
+// 12. Function Length
+// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
+export function functionLength(func: Function): number {
+  return func.length;
+}
