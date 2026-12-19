@@ -190,3 +190,13 @@ export function memoize<T>(func: Fn<T>): Fn<T> {
     return result;
   };
 }
+
+// 9. compose
+type UnaryFunction = (value: any) => any;
+
+export function compose(...fns: Array<UnaryFunction>): UnaryFunction {
+  return function (x) {
+    // `compose(f, g)(x)` should run `g` first, then feed its result into `f`.
+    return fns.reduceRight((result, func) => func(result), x);
+  };
+}
