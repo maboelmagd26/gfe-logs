@@ -345,3 +345,21 @@ Array.prototype.myMap = function (callbackFn, thisArg) {
   }
   return result;
 };
+
+// 22. Difference (in array and not in values)
+export function difference<T>(array: T[], values: T[]): T[] {
+  const result = [];
+
+  // Create a set of all the values in the values arrays.
+  const valuesSet = new Set(values);
+
+  for (let i = 0; i < array.length; i++) {
+    const value = array[i];
+    // Check if the value is in the values set.
+    if (!valuesSet.has(value) && !(value === undefined && !(i in array))) {
+      result.push(value);
+    }
+  }
+
+  return result;
+}
