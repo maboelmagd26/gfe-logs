@@ -239,3 +239,10 @@ export function clamp(value: number, lower: number, upper: number) {
 export function functionLength(func: Function): number {
   return func.length;
 }
+
+// 13. Make Counter
+export function makeCounter(initialValue = 0) {
+  return function () {
+    return initialValue++;
+  };
+}
