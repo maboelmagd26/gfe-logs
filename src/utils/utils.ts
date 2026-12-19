@@ -39,6 +39,10 @@ declare global {
       callbackFn: (value: T, index: number, array: Array<T>) => boolean,
       thisArg?: any,
     ): Array<T>;
+    myMap<U>(
+      callbackFn: (value: T, index: number, array: Array<T>) => U,
+      thisArg?: any,
+    ): Array<U>;
   }
 }
 Array.prototype.myFilter = function (callbackFn, thisArg) {
@@ -329,3 +333,15 @@ export function uniqueArray<T extends ReadonlyArray<unknown>>(
 
   return result;
 }
+
+// 21. Map Polyfill
+Array.prototype.myMap = function (callbackFn, thisArg) {
+  const length = this.length;
+  const result = new Array(length);
+  for (let i = 0; i < length; i++) {
+    if (i in this) {
+      result[i] = callbackFn.call(thisArg, this[i], i, this);
+    }
+  }
+  return result;
+};
