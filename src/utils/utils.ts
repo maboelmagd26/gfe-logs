@@ -94,3 +94,17 @@ export function classNames(...args: ClassArray): string {
   });
   return classesArr.join(" ");
 }
+
+// 5. deep clone
+export default function deepClone<T>(value: T): T {
+  if (typeof value !== "object" || value === null) {
+    // primitives can return directly
+    return value;
+  }
+  if (Array.isArray(value)) {
+    return value.map((v) => deepClone(v)) as T;
+  }
+  return Object.fromEntries(
+    Object.entries(value).map(([Key, val]) => [Key, deepClone(val)]),
+  ) as T;
+}
